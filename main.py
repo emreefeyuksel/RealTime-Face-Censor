@@ -10,21 +10,19 @@ cap = cv2.VideoCapture(0)
 
 #Pixelate function
 def pixelate_image(image, grid_size=15):
-    # 1. Görüntünün boyutlarını al
+    #Take the size parameters of image
     (h, w) = image.shape[:2]
 
-    # 2. Görüntüyü küçült (Piksel verisini kaybet)
-    # Lineer interpolasyon kullanarak görüntüyü çok küçük hale getiriyoruz
+    #Making image smaller using linear interpolation
     small_image = cv2.resize(image, (grid_size, grid_size), interpolation=cv2.INTER_LINEAR)
 
-    # 3. Görüntüyü tekrar orijinal boyutuna büyüt
-    # NEAREST (En yakın komşu) kullanarak kare kare görünmesini sağla
+    #enlarge image to its original size
     pixelated = cv2.resize(small_image, (w, h), interpolation=cv2.INTER_NEAREST)
 
     return pixelated
 
 
-# Model hassasiyeti (min_detection_confidence) 0.5 ile başlatılıyor
+#Model precision
 with mp_face_detection.FaceDetection(min_detection_confidence=0.5) as face_detection:
     while cap.isOpened():
         success, image = cap.read()
@@ -60,4 +58,5 @@ with mp_face_detection.FaceDetection(min_detection_confidence=0.5) as face_detec
             break
 
 cap.release()
+
 cv2.destroyAllWindows()
